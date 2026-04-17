@@ -1,0 +1,30 @@
+load("@sdk_rules//cc:defs.bzl", "cc_binary", "cc_binfile", "cc_hexfile", "cc_library", "cc_library_headers")  #@unused
+
+# TODO: make it third party
+
+cc_library(
+    name = "tinyusb",
+    hdrs = glob([
+        "src/**/*.h",
+        "wa_conf/**/*.h",
+    ]),
+    copts = [
+        "-g",
+        # "-Werror=implicit-function-declaration",
+    ],
+    defines = [
+        "CFG_TUSB_MCU=OPT_MCU_STM32C0",
+    ],
+    includes = [
+        "src",
+        "wa_conf",
+    ],
+    srcs_c = glob([
+        "src/**/*.c",
+        "wa_conf/**/*.c",
+    ]),
+    visibility = ["//visibility:public"],
+    deps = [
+        "@com_st_stm32c0xx_hal_driver//:stm32c0xx_hal_driver",
+    ],
+)
